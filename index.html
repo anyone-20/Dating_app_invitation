@@ -28,8 +28,8 @@
       border: 1px solid rgba(244,114,182,.16);
     }
     .hero-title-box {
-      background: radial-gradient(circle at 50% 0%, rgba(254,205,211,0.45), rgba(255,255,255,0.85));
-      border: 1.5px dashed rgba(244,114,182,0.45);
+      background: radial-gradient(circle at 50% 0%, rgba(254,205,211,0.5), rgba(255,255,255,0.92));
+      border: 2px dashed rgba(244,114,182,0.55);
     }
     .shine {
       position: relative;
@@ -69,19 +69,19 @@
       </div>
 
       <form id="creator-form" class="space-y-4" onsubmit="generateInviteLink(event)">
-        <!-- Creative Centered Title Card -->
-        <div class="hero-title-box rounded-3xl p-5 text-center shadow-inner relative">
-          <span class="inline-block text-xs font-black tracking-wider uppercase text-pink-500 bg-white/90 px-3 py-1 rounded-full shadow-xs mb-2 border border-pink-100">
-            ✨ Step 1: Set The Theme ✨
+        <!-- Centered Big Title Input Card -->
+        <div class="hero-title-box rounded-3xl p-6 text-center shadow-inner relative">
+          <span class="inline-block text-xs font-black tracking-widest uppercase text-pink-500 bg-white/95 px-3.5 py-1.5 rounded-full shadow-xs mb-3 border border-pink-200">
+            ✨ STEP 1: SET THE TITLE ✨
           </span>
-          <p class="text-[11px] text-slate-500 font-semibold mb-3">What are you inviting them to?</p>
-          <div class="relative max-w-xs mx-auto">
+          <p class="text-xs text-slate-500 font-semibold mb-3">What are you inviting them to?</p>
+          <div class="relative w-full">
             <input 
               type="text" 
               id="invitation-title" 
               required 
-              placeholder="e.g. Cozy Sunset & Ramen 🍜" 
-              class="w-full px-4 py-3 text-center text-base font-bold text-pink-700 placeholder:text-pink-300/70 rounded-2xl bg-white/95 border-2 border-pink-200 focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-400 transition shadow-sm font-cute" 
+              placeholder="Cozy Sunset & Ramen 🍜" 
+              class="w-full px-4 py-3.5 text-center text-xl md:text-2xl font-extrabold text-pink-600 placeholder:text-pink-300/70 rounded-2xl bg-white border-2 border-pink-300 focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-500 transition shadow-sm font-cute tracking-wide" 
             />
           </div>
         </div>
@@ -184,20 +184,19 @@
 
     <!-- VIEW 2: RECIPIENT STAGE 1 -->
     <div id="stage-1-view" class="hidden text-center py-6">
-      <!-- Centered Creative Title Showcase -->
-      <div class="mx-auto mb-5 max-w-sm">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-pink-100/90 via-rose-100/80 to-amber-100/90 border border-pink-200 shadow-sm">
-          <span class="text-lg">💌</span>
-          <span id="stage-1-badge" class="font-cute font-extrabold text-pink-600 text-sm tracking-wide"></span>
-          <span class="text-lg">✨</span>
+      <!-- Centered Big Title Display Card -->
+      <div id="stage-1-title-container" class="mx-auto mb-6 px-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50 text-pink-500 border border-pink-200 text-[10px] font-extrabold uppercase tracking-widest mb-2 shadow-xs">
+          Special Invitation
         </div>
+        <h1 id="stage-1-badge" class="font-cute font-extrabold text-pink-600 text-2xl md:text-3xl leading-snug tracking-tight"></h1>
       </div>
 
       <div class="inline-block p-4 bg-pink-100 rounded-full mb-3 animate-bounce">
         <span class="text-5xl">💖</span>
       </div>
 
-      <h2 class="text-2xl font-extrabold text-pink-600 font-cute tracking-tight" id="recipient-greeting">Hey there!</h2>
+      <h2 class="text-2xl font-extrabold text-slate-800 font-cute tracking-tight" id="recipient-greeting">Hey there!</h2>
       <p class="text-sm font-semibold text-slate-600 mt-2 mb-10" id="recipient-question">Will you go on a date with me?</p>
 
       <div class="relative h-32 flex items-center justify-center gap-5">
@@ -213,12 +212,12 @@
 
     <!-- VIEW 3: RECIPIENT STAGE 2 -->
     <div id="stage-2-view" class="hidden space-y-5">
-      <!-- Centered Stage 2 Header Banner -->
-      <div class="text-center">
-        <div class="inline-block px-4 py-1.5 rounded-full bg-pink-50 border border-pink-200 text-pink-600 text-[11px] font-extrabold uppercase tracking-widest mb-2 shadow-xs">
-          Invitation Confirmed ✨
+      <!-- Centered Big Stage 2 Title -->
+      <div class="text-center px-2">
+        <div class="inline-block px-3.5 py-1 rounded-full bg-pink-50 border border-pink-200 text-pink-500 text-[10px] font-extrabold uppercase tracking-widest mb-2 shadow-xs">
+          Date Confirmed ✨
         </div>
-        <h2 class="text-2xl font-black text-pink-600 font-cute leading-tight px-2" id="stage-2-title">Yay! It's a Date!</h2>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-pink-600 font-cute leading-snug" id="stage-2-title">Yay! It's a Date!</h2>
         <p class="text-xs text-slate-500 font-medium mt-1">Step 1: Pick an available date from the calendar:</p>
       </div>
 
@@ -257,7 +256,7 @@
       <h2 class="text-2xl font-extrabold text-pink-600 font-cute">See You Then!</h2>
       
       <div class="bg-pink-50/60 p-4 rounded-3xl border border-pink-100 text-left text-xs space-y-2 text-slate-700">
-        <p><strong>Invitation:</strong> <span id="final-title" class="text-pink-600 font-extrabold"></span></p>
+        <p class="text-sm"><strong>Invitation:</strong> <span id="final-title" class="text-pink-600 font-extrabold text-base"></span></p>
         <p><strong>Date:</strong> <span id="final-date" class="text-pink-600 font-extrabold"></span></p>
         <p><strong>Theme:</strong> <span id="final-theme" class="text-pink-600 font-extrabold"></span></p>
         <p id="email-sent-status" class="text-emerald-600 font-bold pt-1">💐 Counting down the moments until our date.</p>
@@ -295,6 +294,7 @@
       initEmojiPicker();
     }
 
+    // Base64 Safe URL Encoding / Decoding
     function encodePayload(data) {
       return btoa(encodeURIComponent(JSON.stringify(data)).replace(/%([0-9A-F]{2})/g, (_, p1) => String.fromCharCode('0x' + p1)));
     }
@@ -464,11 +464,12 @@
       document.getElementById("stage-1-view").classList.remove("hidden");
       
       const badge = document.getElementById("stage-1-badge");
+      const container = document.getElementById("stage-1-title-container");
       if (data.title) {
         badge.innerText = data.title;
-        badge.parentElement.classList.remove("hidden");
+        container.classList.remove("hidden");
       } else {
-        badge.parentElement.classList.add("hidden");
+        container.classList.add("hidden");
       }
 
       document.getElementById("recipient-greeting").innerText = `Hey ${data.i}! 👋`;
