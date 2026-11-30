@@ -1,1275 +1,652 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Little Date 💗</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Invitation for You ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-
-<style>
-* {
-    font-family: 'Nunito', sans-serif;
-}
-
-body {
-    background: linear-gradient(135deg, #fff1f5, #ffe4ec, #fff0f5);
-    min-height: 100vh;
-}
-
-.script-font {
-    font-family: 'Pacifico', cursive;
-}
-
-.glass {
-    background: rgba(255,255,255,0.88);
-    backdrop-filter: blur(12px);
-}
-
-.pink-button {
-    background: linear-gradient(135deg, #fb7185, #ec4899);
-    transition: all .2s ease;
-}
-
-.pink-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(236,72,153,.25);
-}
-
-.date-option, .theme-option {
-    border: 2px solid #fce7f3;
-    transition: all .2s ease;
-    cursor: pointer;
-}
-
-.date-option.selected, .theme-option.selected {
-    border-color: #ec4899;
-    background: #fdf2f8;
-    box-shadow: 0 0 0 3px rgba(236,72,153,.08);
-}
-
-.no-button {
-    position: relative;
-    transition: transform .15s ease;
-}
-
-.hidden-page {
-    display: none !important;
-}
-
-.heart {
-    position: fixed;
-    pointer-events: none;
-    animation: floatUp 4s linear forwards;
-    z-index: 0;
-}
-
-@keyframes floatUp {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 1;
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-cute { font-family: 'Shantell Sans', cursive; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
     }
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 25px 70px -25px rgba(190, 24, 93, 0.28);
     }
-}
-
-input:focus {
-    outline: none;
-    border-color: #ec4899;
-    box-shadow: 0 0 0 3px rgba(236,72,153,.12);
-}
-
-.page-content {
-    position: relative;
-    z-index: 1;
-}
-</style>
+    .section-card {
+      background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(255,247,250,.82));
+      border: 1px solid rgba(244,114,182,.16);
+    }
+    .hero-title-box {
+      background: radial-gradient(circle at 50% 0%, rgba(254,205,211,0.5), rgba(255,255,255,0.92));
+      border: 2px dashed rgba(244,114,182,0.55);
+    }
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -120%;
+      width: 70%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+      transform: skewX(-18deg);
+      transition: .7s;
+    }
+    .shine:hover::after { left: 140%; }
+    .link-code {
+      letter-spacing: .02em;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
 </head>
+<body class="bg-gradient-to-tr from-rose-100 via-pink-50 to-amber-100 min-h-screen text-slate-700 flex items-center justify-center p-4 selection:bg-rose-200">
 
-<body class="flex items-center justify-center p-4">
+  <div class="w-full max-w-md glass-card rounded-[2.5rem] border-2 border-white/80 p-6 md:p-8 relative overflow-hidden transition-all duration-300">
 
-<div id="heart-container"></div>
+    <!-- VIEW 1: CREATOR -->
+    <div id="creator-view">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-pink-100 to-rose-100 rounded-[1.5rem] mb-3 animate-float shadow-sm">
+          <span class="text-4xl">💌</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-extrabold mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> EMAIL NOTIFICATIONS ACTIVE
+        </div>
+        <h1 class="text-3xl font-extrabold text-pink-600 font-cute tracking-tight">Plan a Date Invitation</h1>
+        <p class="text-xs text-slate-500 font-medium mt-1 max-w-xs mx-auto">Create your customized invitation and get an email alert as soon as they pick a date.</p>
+      </div>
 
-<main class="page-content w-full max-w-xl">
-
-<!-- CREATOR PAGE -->
-<section id="creatorPage" class="glass rounded-3xl shadow-xl p-6 sm:p-8">
-
-    <div class="text-center mb-7">
-        <div class="text-5xl mb-3">💌</div>
-        <h1 class="script-font text-3xl sm:text-4xl text-pink-500">
-            Create an Invitation
-        </h1>
-        <p class="text-gray-500 mt-3">
-            Make a little invitation for someone special.
-        </p>
-    </div>
-
-    <form id="creatorForm" class="space-y-5">
-
-        <div>
-            <label class="block text-sm font-bold text-gray-700 mb-2">
-                Invitation Title
-            </label>
-            <input
-                id="invitationTitle"
-                type="text"
-                value="Let's go on a date! 💗"
-                maxlength="100"
-                required
-                class="w-full rounded-xl border border-pink-200 px-4 py-3 bg-white">
+      <form id="creator-form" class="space-y-4" onsubmit="generateInviteLink(event)">
+        <!-- Centered Big Title Input Card -->
+        <div class="hero-title-box rounded-3xl p-6 text-center shadow-inner relative">
+          <span class="inline-block text-xs font-black tracking-widest uppercase text-pink-500 bg-white/95 px-3.5 py-1.5 rounded-full shadow-xs mb-3 border border-pink-200">
+            ✨ STEP 1: SET THE TITLE ✨
+          </span>
+          <p class="text-xs text-slate-500 font-semibold mb-3">What are you inviting them to?</p>
+          <div class="relative w-full">
+            <input 
+              type="text" 
+              id="invitation-title" 
+              required 
+              placeholder="Cozy Sunset & Ramen 🍜" 
+              class="w-full px-4 py-3.5 text-center text-xl md:text-2xl font-extrabold text-pink-600 placeholder:text-pink-300/70 rounded-2xl bg-white border-2 border-pink-300 focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-500 transition shadow-sm font-cute tracking-wide" 
+            />
+          </div>
         </div>
 
-        <div>
-            <label class="block text-sm font-bold text-gray-700 mb-2">
-                Your Name
-            </label>
-            <input
-                id="creatorName"
-                type="text"
-                placeholder="Your name"
-                maxlength="60"
-                required
-                class="w-full rounded-xl border border-pink-200 px-4 py-3 bg-white">
-        </div>
-
-        <div>
-            <label class="block text-sm font-bold text-gray-700 mb-2">
-                Invitee's Name
-            </label>
-            <input
-                id="inviteeName"
-                type="text"
-                placeholder="Their name"
-                maxlength="60"
-                required
-                class="w-full rounded-xl border border-pink-200 px-4 py-3 bg-white">
-        </div>
-
-        <div>
-            <label class="block text-sm font-bold text-gray-700 mb-2">
-                Your Email Address
-            </label>
-            <input
-                id="creatorEmail"
-                type="email"
-                placeholder="you@example.com"
-                required
-                class="w-full rounded-xl border border-pink-200 px-4 py-3 bg-white">
-
-            <p class="text-xs text-gray-400 mt-2">
-                RSVP notifications will be sent to this email.
-            </p>
-        </div>
-
-        <!-- AVAILABLE DATES -->
-        <div>
-            <label class="block text-sm font-bold text-gray-700 mb-2">
-                Available Dates 📅
-            </label>
-
-            <div id="dateInputs" class="space-y-2">
-                <input
-                    type="date"
-                    class="available-date w-full rounded-xl border border-pink-200 px-4 py-3 bg-white"
-                    required>
+        <!-- Section: Names -->
+        <div class="section-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-8 h-8 rounded-xl bg-pink-100 flex items-center justify-center">👋</span>
+            <div>
+              <p class="text-xs font-extrabold text-slate-800">Who is this invitation for?</p>
+              <p class="text-[10px] text-slate-400 font-medium">A personal touch makes it special.</p>
             </div>
-
-            <button
-                type="button"
-                id="addDateButton"
-                class="mt-3 text-sm font-bold text-pink-500">
-                + Add another date
-            </button>
-        </div>
-
-        <!-- THEMES -->
-        <div>
-            <label class="block text-sm font-bold text-gray-700 mb-3">
-                Choose Your Date Themes 🎨
-            </label>
-
-            <div class="grid grid-cols-2 gap-3">
-
-                <label class="theme-option selected rounded-xl p-3 flex items-center gap-2">
-                    <input type="checkbox" value="🍿 Movie Night" checked class="creator-theme accent-pink-500">
-                    <span>🍿 Movie Night</span>
-                </label>
-
-                <label class="theme-option rounded-xl p-3 flex items-center gap-2">
-                    <input type="checkbox" value="🍽️ Dinner Date" class="creator-theme accent-pink-500">
-                    <span>🍽️ Dinner Date</span>
-                </label>
-
-                <label class="theme-option rounded-xl p-3 flex items-center gap-2">
-                    <input type="checkbox" value="☕ Cafe Hopping" class="creator-theme accent-pink-500">
-                    <span>☕ Cafe Hopping</span>
-                </label>
-
-                <label class="theme-option rounded-xl p-3 flex items-center gap-2">
-                    <input type="checkbox" value="🌊 Beach Date" class="creator-theme accent-pink-500">
-                    <span>🌊 Beach Date</span>
-                </label>
-
-                <label class="theme-option rounded-xl p-3 flex items-center gap-2">
-                    <input type="checkbox" value="🎳 Bowling" class="creator-theme accent-pink-500">
-                    <span>🎳 Bowling</span>
-                </label>
-
-                <label class="theme-option rounded-xl p-3 flex items-center gap-2">
-                    <input type="checkbox" value="🎡 Adventure Date" class="creator-theme accent-pink-500">
-                    <span>🎡 Adventure Date</span>
-                </label>
-
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Your Name</label>
+              <input type="text" id="c-name" required placeholder="Romeo" class="w-full px-3.5 py-2.5 text-sm rounded-2xl bg-pink-50/40 border border-pink-100 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white transition" />
             </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Date's Name</label>
+              <input type="text" id="i-name" required placeholder="Juliet" class="w-full px-3.5 py-2.5 text-sm rounded-2xl bg-pink-50/40 border border-pink-100 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white transition" />
+            </div>
+          </div>
         </div>
 
-        <button
-            type="submit"
-            id="generateButton"
-            class="pink-button w-full rounded-xl text-white font-extrabold py-4 shadow-lg">
-            Generate My Invitation 💗
+        <!-- Section: Email -->
+        <div class="section-card rounded-3xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-8 h-8 rounded-xl bg-pink-100 flex items-center justify-center">📬</span>
+            <div>
+              <p class="text-xs font-extrabold text-slate-800">Your Email Address</p>
+              <p class="text-[10px] text-slate-400 font-medium">First-time emails need a 1-click FormSubmit activation.</p>
+            </div>
+          </div>
+          <input type="email" id="c-email" required placeholder="your.email@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-2xl bg-pink-50/40 border border-pink-100 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white transition mt-2" />
+        </div>
+
+        <!-- Section: Available Dates -->
+        <div class="section-card rounded-3xl p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center">📅</span>
+            <div>
+              <p class="text-xs font-extrabold text-slate-800">Choose available dates</p>
+              <p class="text-[10px] text-slate-400 font-medium">Pick dates for your invitee to select from.</p>
+            </div>
+          </div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Available Dates</label>
+          <div class="flex gap-2">
+            <input type="date" id="date-input" class="flex-1 px-3.5 py-2 text-sm rounded-2xl bg-pink-50/40 border border-pink-100 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white transition" />
+            <button type="button" onclick="addDateItem(event)" class="px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-2xl text-base shadow-sm transition active:scale-95">+</button>
+          </div>
+          <div id="date-tags" class="flex flex-wrap gap-2 mt-2"></div>
+        </div>
+
+        <!-- Section: Date Vibes -->
+        <div class="section-card rounded-3xl p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-purple-100 flex items-center justify-center">✨</span>
+            <div>
+              <p class="text-xs font-extrabold text-slate-800">Add date vibes</p>
+              <p class="text-[10px] text-slate-400 font-medium">Type any emoji or pick a preset.</p>
+            </div>
+          </div>
+
+          <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Quick Presets</label>
+          <div class="flex flex-wrap gap-1.5 mb-3 p-2 bg-white/70 rounded-2xl border border-pink-100" id="emoji-picker-container"></div>
+
+          <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Custom Icon & Theme Name</label>
+          <div class="flex gap-2">
+            <input type="text" id="custom-emoji-input" value="🍜" maxlength="4" class="w-12 text-center text-lg py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-400 cursor-pointer shadow-sm transition" />
+            <input type="text" id="theme-topic-input" placeholder="Cozy Ramen Date" class="flex-1 px-3.5 py-2 text-xs rounded-xl border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-400 transition shadow-sm" />
+            <button type="button" onclick="addThemeItem(event)" class="px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-xl text-xs shadow-sm transition active:scale-95">Add</button>
+          </div>
+
+          <div id="theme-list" class="grid grid-cols-2 gap-2 mt-3"></div>
+        </div>
+
+        <button type="submit" id="generate-btn" class="shine w-full py-4 bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white font-extrabold rounded-2xl shadow-lg shadow-pink-200 transition active:scale-[.98]">
+          Create My Short Link ✨
         </button>
+      </form>
 
-    </form>
+      <div id="link-result" class="hidden mt-5">
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-50 to-pink-50 border border-emerald-100 p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-white shadow-sm flex items-center justify-center text-xl">🎉</div>
+            <div class="flex-1">
+              <p class="text-sm font-extrabold text-slate-800">Your invitation is ready!</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Copy and share this short link with your date.</p>
+            </div>
+          </div>
 
-    <!-- GENERATED LINK -->
-    <div id="generatedSection" class="hidden-page mt-6 border-t border-pink-100 pt-6">
-
-        <div class="text-center mb-4">
-            <div class="text-3xl">🎉</div>
-            <h2 class="font-extrabold text-xl text-pink-600 mt-2">
-                Your invitation is ready!
-            </h2>
-            <p class="text-sm text-gray-500 mt-1">
-                Copy the link and send it to your special person.
-            </p>
+          <div class="mt-3 flex gap-2">
+            <input type="text" id="generated-url" readonly class="text-xs flex-1 min-w-0 bg-white p-3 rounded-2xl border border-pink-100 text-slate-700 font-bold link-code focus:outline-none" />
+            <button onclick="copyInviteLink()" id="copy-btn" class="px-4 rounded-2xl bg-pink-500 text-white text-xs font-extrabold hover:bg-pink-600 transition active:scale-95">Copy</button>
+          </div>
         </div>
-
-        <div class="flex gap-2">
-            <input
-                id="generatedLink"
-                readonly
-                class="min-w-0 flex-1 rounded-xl border border-pink-200 px-3 py-3 text-sm bg-white">
-
-            <button
-                type="button"
-                id="copyButton"
-                class="bg-pink-500 hover:bg-pink-600 text-white rounded-xl px-4 font-bold">
-                Copy
-            </button>
-        </div>
-
-        <p id="linkStatus" class="text-xs text-center text-gray-400 mt-3"></p>
-
+      </div>
     </div>
 
-</section>
+    <!-- VIEW 2: RECIPIENT STAGE 1 -->
+    <div id="stage-1-view" class="hidden text-center py-6">
+      <!-- Centered Big Title Display Card -->
+      <div id="stage-1-title-container" class="mx-auto mb-6 px-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50 text-pink-500 border border-pink-200 text-[10px] font-extrabold uppercase tracking-widest mb-2 shadow-xs">
+          Special Invitation
+        </div>
+        <h1 id="stage-1-badge" class="font-cute font-extrabold text-pink-600 text-2xl md:text-3xl leading-snug tracking-tight"></h1>
+      </div>
 
+      <div class="inline-block p-4 bg-pink-100 rounded-full mb-3 animate-bounce">
+        <span class="text-5xl">💖</span>
+      </div>
 
-<!-- INVITATION PAGE -->
-<section id="invitationPage" class="hidden-page glass rounded-3xl shadow-xl p-6 sm:p-8 text-center">
+      <h2 class="text-2xl font-extrabold text-slate-800 font-cute tracking-tight" id="recipient-greeting">Hey there!</h2>
+      <p class="text-sm font-semibold text-slate-600 mt-2 mb-10" id="recipient-question">Will you go on a date with me?</p>
 
-    <div class="text-6xl mb-5">💗</div>
-
-    <p class="text-pink-500 font-bold text-sm tracking-widest uppercase">
-        A Special Invitation
-    </p>
-
-    <h1 id="displayTitle" class="script-font text-3xl sm:text-4xl text-pink-500 mt-4">
-        Let's go on a date!
-    </h1>
-
-    <p class="text-gray-600 mt-5 text-lg">
-        Hey <span id="displayInvitee" class="font-extrabold text-pink-500"></span>!
-    </p>
-
-    <p class="text-gray-500 mt-3">
-        <span id="displayCreator" class="font-bold"></span>
-        would love to spend some quality time with you.
-    </p>
-
-    <h2 class="font-extrabold text-2xl text-gray-700 mt-8">
-        Will you go on a date with me? 🥺
-    </h2>
-
-    <div class="flex justify-center items-center gap-5 mt-8 min-h-16">
-
-        <button
-            id="yesButton"
-            class="pink-button text-white font-extrabold px-10 py-3 rounded-full shadow-lg">
-            YES! 💗
+      <div class="relative h-32 flex items-center justify-center gap-5">
+        <button id="yes-btn" onclick="goToStage2()" class="px-8 py-3.5 bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white font-extrabold rounded-full shadow-lg shadow-pink-200 transition-transform active:scale-95">
+          YES 🥰
         </button>
-
-        <button
-            id="noButton"
-            class="no-button bg-gray-200 text-gray-600 font-bold px-8 py-3 rounded-full">
-            No 🙈
+        <button id="no-btn" onmouseover="dodgeNoButton()" ontouchstart="dodgeNoButton()" onclick="dodgeNoButton()" class="px-6 py-3 bg-slate-200 text-slate-600 font-bold rounded-full transition-all duration-150">
+          No 😢
         </button>
-
+      </div>
+      <p id="tease-text" class="text-xs text-pink-400 mt-4 min-h-[1.25rem] font-bold font-cute"></p>
     </div>
 
-    <p class="text-xs text-gray-400 mt-8">
-        Made with love 💌
-    </p>
+    <!-- VIEW 3: RECIPIENT STAGE 2 -->
+    <div id="stage-2-view" class="hidden space-y-5">
+      <!-- Centered Big Stage 2 Title -->
+      <div class="text-center px-2">
+        <div class="inline-block px-3.5 py-1 rounded-full bg-pink-50 border border-pink-200 text-pink-500 text-[10px] font-extrabold uppercase tracking-widest mb-2 shadow-xs">
+          Date Confirmed ✨
+        </div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-pink-600 font-cute leading-snug" id="stage-2-title">Yay! It's a Date!</h2>
+        <p class="text-xs text-slate-500 font-medium mt-1">Step 1: Pick an available date from the calendar:</p>
+      </div>
 
-</section>
-
-
-<!-- DATE SELECTION PAGE -->
-<section id="selectionPage" class="hidden-page glass rounded-3xl shadow-xl p-6 sm:p-8">
-
-    <div class="text-center mb-7">
-        <div class="text-5xl mb-3">🥰</div>
-        <h1 class="script-font text-3xl text-pink-500">
-            It's a Date!
-        </h1>
-        <p class="text-gray-500 mt-2">
-            Now let's plan our little adventure.
-        </p>
-    </div>
-
-    <div class="mb-7">
-        <h2 class="font-extrabold text-gray-700 mb-3">
-            📅 Choose your preferred date
-        </h2>
-        <div id="dateOptions" class="grid grid-cols-2 gap-3"></div>
-    </div>
-
-    <div class="mb-7">
-        <h2 class="font-extrabold text-gray-700 mb-3">
-            🎨 Choose our date theme
-        </h2>
-        <div id="themeOptions" class="grid grid-cols-2 gap-3"></div>
-    </div>
-
-    <button
-        id="confirmButton"
-        class="pink-button w-full rounded-xl text-white font-extrabold py-4">
-        Confirm Our Date 💗
-    </button>
-
-</section>
-
-
-<!-- CONFIRMATION PAGE -->
-<section id="confirmationPage" class="hidden-page glass rounded-3xl shadow-xl p-6 sm:p-8 text-center">
-
-    <div class="text-6xl mb-5">💖</div>
-
-    <h1 class="script-font text-3xl sm:text-4xl text-pink-500">
-        See You Then!
-    </h1>
-
-    <p class="text-gray-600 mt-5">
-        Your date has been confirmed!
-    </p>
-
-    <div class="bg-pink-50 rounded-2xl p-5 mt-7 text-left space-y-3">
-
-        <div>
-            <p class="text-xs font-bold text-pink-400 uppercase">Date</p>
-            <p id="confirmedDate" class="font-extrabold text-gray-700"></p>
+      <div class="bg-pink-50/40 p-3.5 rounded-3xl border border-pink-100">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <button type="button" onclick="changeMonth(-1)" class="w-8 h-8 rounded-full hover:bg-pink-100 text-slate-600 font-bold flex items-center justify-center transition">&larr;</button>
+          <span id="calendar-month-year" class="text-sm font-extrabold text-slate-700"></span>
+          <button type="button" onclick="changeMonth(1)" class="w-8 h-8 rounded-full hover:bg-pink-100 text-slate-600 font-bold flex items-center justify-center transition">&rarr;</button>
         </div>
 
-        <div>
-            <p class="text-xs font-bold text-pink-400 uppercase">Theme</p>
-            <p id="confirmedTheme" class="font-extrabold text-gray-700"></p>
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 mb-1">
+          <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
         </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+        <p class="text-[10px] text-pink-400 font-semibold mt-2.5 text-center">Highlighted dates are available!</p>
+      </div>
 
-        <div>
-            <p class="text-xs font-bold text-pink-400 uppercase">Status</p>
-            <p class="font-extrabold text-green-600">RSVP Confirmed 💗</p>
-        </div>
+      <div id="themes-unlock-section" class="hidden pt-4 border-t-2 border-dashed border-pink-100">
+        <label class="block text-xs font-bold text-slate-700 mb-1">Step 2: Pick your date vibe:</label>
+        <p class="text-xs text-slate-400 mb-3">Selected Date: <span id="display-selected-date" class="font-extrabold text-pink-500"></span></p>
+        
+        <div id="recipient-themes-grid" class="grid grid-cols-2 gap-3"></div>
 
+        <button onclick="finalizeRSVP()" id="lock-btn" disabled class="w-full mt-5 py-3.5 bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 disabled:opacity-40 text-white font-bold rounded-2xl shadow-lg shadow-pink-200 transition active:scale-95">
+          Lock It In! 🔒
+        </button>
+        <p id="sending-indicator" class="text-center text-xs text-pink-500 font-bold mt-2 hidden animate-pulse">Sending confirmation email... 💌</p>
+      </div>
     </div>
 
-    <div id="emailStatus" class="mt-6 text-sm text-gray-500">
-        Sending your RSVP notification...
+    <!-- VIEW 4: FINAL CONFIRMATION -->
+    <div id="confirmed-view" class="hidden text-center py-6 space-y-4">
+      <div class="inline-block p-4 bg-pink-100 rounded-full animate-float">
+        <span class="text-5xl" id="confirmed-emoji">🥂</span>
+      </div>
+      <h2 class="text-2xl font-extrabold text-pink-600 font-cute">See You Then!</h2>
+      
+      <div class="bg-pink-50/60 p-4 rounded-3xl border border-pink-100 text-left text-xs space-y-2 text-slate-700">
+        <p class="text-sm"><strong>Invitation:</strong> <span id="final-title" class="text-pink-600 font-extrabold text-base"></span></p>
+        <p><strong>Date:</strong> <span id="final-date" class="text-pink-600 font-extrabold"></span></p>
+        <p><strong>Theme:</strong> <span id="final-theme" class="text-pink-600 font-extrabold"></span></p>
+        <p id="email-sent-status" class="text-emerald-600 font-bold pt-1">💐 Counting down the moments until our date.</p>
+      </div>
     </div>
 
-    <button
-        id="retryEmailButton"
-        class="hidden-page mt-4 bg-pink-500 hover:bg-pink-600 text-white font-bold px-6 py-3 rounded-xl">
-        Retry Email Notification
-    </button>
+  </div>
 
-    <p class="text-xs text-gray-400 mt-7">
-        Looking forward to our date! 💕
-    </p>
+  <script>
+    let availableDates = [];
+    let availableThemes = [];
+    let currentPayload = null;
 
-</section>
+    let calCurrentDate = new Date();
+    let selectedDate = null;
+    let selectedThemeIndex = null;
+    let dodgeCount = 0;
+    const teaseMessages = ["Nice try! 😉", "Are you sure? 🥺", "Wrong button! 🤭", "Nope! 💖", "Try again! 🙈"];
 
-</main>
+    const emojiPresets = ["🍜", "☕", "🍕", "🎬", "🎨", "🎡", "🍰", "🍷", "🍦", "🧺", "🌅", "🎳", "🍣", "🌸","👣","🌲"];
 
-
-<script>
-
-/* =========================================
-   GLOBAL VARIABLES
-========================================= */
-
-let currentPayload = null;
-let selectedDate = "";
-let selectedTheme = "";
-let emailData = null;
-let emailSending = false;
-
-const $ = id => document.getElementById(id);
-
-
-/* =========================================
-   PAGE NAVIGATION
-========================================= */
-
-function showPage(pageId) {
-
-    [
-        "creatorPage",
-        "invitationPage",
-        "selectionPage",
-        "confirmationPage"
-    ].forEach(id => {
-        $(id).classList.add("hidden-page");
-    });
-
-    $(pageId).classList.remove("hidden-page");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-}
-
-
-/* =========================================
-   DATE HELPERS
-========================================= */
-
-function getTodayString() {
-
-    const today = new Date();
-
-    const offset = today.getTimezoneOffset() * 60000;
-
-    return new Date(today.getTime() - offset)
-        .toISOString()
-        .split("T")[0];
-
-}
-
-
-function formatDate(dateString) {
-
-    const date = new Date(dateString + "T00:00:00");
-
-    return date.toLocaleDateString("en-MY", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-
-}
-
-
-/* =========================================
-   ADD AVAILABLE DATE
-========================================= */
-
-$("addDateButton").addEventListener("click", () => {
-
-    const container = $("dateInputs");
-
-    if (container.querySelectorAll(".available-date").length >= 10) {
-        alert("You can add up to 10 dates.");
-        return;
+    function initEmojiPicker() {
+      const container = document.getElementById("emoji-picker-container");
+      const currentInputVal = document.getElementById("custom-emoji-input").value;
+      container.innerHTML = emojiPresets.map((em) => `
+        <button type="button" onclick="selectEmojiPreset('${em}')" 
+          class="w-8 h-8 rounded-xl flex items-center justify-center text-base hover:bg-pink-100 transition active:scale-90 ${em === currentInputVal ? 'bg-pink-200 ring-2 ring-pink-400' : 'bg-pink-50'}">
+          ${em}
+        </button>
+      `).join('');
     }
 
-    const wrapper = document.createElement("div");
-
-    wrapper.className = "flex gap-2";
-
-    const input = document.createElement("input");
-
-    input.type = "date";
-    input.min = getTodayString();
-    input.className =
-        "available-date min-w-0 flex-1 rounded-xl border border-pink-200 px-4 py-3 bg-white";
-    input.required = true;
-
-    const removeButton = document.createElement("button");
-
-    removeButton.type = "button";
-    removeButton.textContent = "✕";
-    removeButton.className =
-        "bg-pink-100 text-pink-600 px-4 rounded-xl font-bold";
-
-    removeButton.addEventListener("click", () => {
-        wrapper.remove();
-    });
-
-    wrapper.appendChild(input);
-    wrapper.appendChild(removeButton);
-
-    container.appendChild(wrapper);
-
-});
-
-
-/* =========================================
-   THEME STYLE
-========================================= */
-
-document.querySelectorAll(".creator-theme").forEach(input => {
-
-    input.addEventListener("change", () => {
-
-        input.closest("label")
-            .classList.toggle("selected", input.checked);
-
-    });
-
-});
-
-
-/* =========================================
-   URL-SAFE BASE64 ENCODING
-========================================= */
-
-function encodePayload(payload) {
-
-    const json = JSON.stringify(payload);
-
-    const bytes = new TextEncoder().encode(json);
-
-    let binary = "";
-
-    bytes.forEach(byte => {
-        binary += String.fromCharCode(byte);
-    });
-
-    return btoa(binary)
-        .replace(/\+/g, "-")
-        .replace(/\//g, "_")
-        .replace(/=+$/g, "");
-
-}
-
-
-function decodePayload(encoded) {
-    // Support older URL-encoded invitation links
-    encoded = decodeURIComponent(encoded);
-
-    // Support both standard Base64 and URL-safe Base64
-    let base64 = encoded
-        .replace(/-/g, "+")
-        .replace(/_/g, "/");
-
-    while (base64.length % 4 !== 0) {
-        base64 += "=";
+    function selectEmojiPreset(em) {
+      document.getElementById("custom-emoji-input").value = em;
+      initEmojiPicker();
     }
 
-    const binary = atob(base64);
-
-    const bytes = Uint8Array.from(
-        binary,
-        char => char.charCodeAt(0)
-    );
-
-    const json = new TextDecoder().decode(bytes);
-
-    return JSON.parse(json);
-}
-
-
-/* =========================================
-   GENERATE INVITATION LINK
-========================================= */
-
-$("creatorForm").addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    const title = $("invitationTitle").value.trim();
-    const creator = $("creatorName").value.trim();
-    const invitee = $("inviteeName").value.trim();
-    const email = $("creatorEmail").value.trim();
-
-    const dates = [
-        ...document.querySelectorAll(".available-date")
-    ].map(input => input.value).filter(Boolean);
-
-    const themes = [
-        ...document.querySelectorAll(".creator-theme:checked")
-    ].map(input => input.value);
-
-    if (!title || !creator || !invitee || !email) {
-        alert("Please complete all required fields.");
-        return;
+    // Base64 Safe URL Encoding / Decoding
+    function encodePayload(data) {
+      return btoa(encodeURIComponent(JSON.stringify(data)).replace(/%([0-9A-F]{2})/g, (_, p1) => String.fromCharCode('0x' + p1)));
     }
 
-    if (dates.length === 0) {
-        alert("Please select at least one available date.");
-        return;
+    function decodePayload(str) {
+      let clean = str.trim();
+      try {
+        clean = decodeURIComponent(clean);
+      } catch (_) {}
+      clean = clean.replace(/-/g, '+').replace(/_/g, '/');
+      while (clean.length % 4 !== 0) clean += '=';
+      return JSON.parse(decodeURIComponent(Array.prototype.map.call(atob(clean), (c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
     }
 
-    if (dates.length > 10) {
-        alert("You can select up to 10 dates.");
-        return;
-    }
+    function checkInvite() {
+      initEmojiPicker();
 
-    if (dates.some(date => date < getTodayString())) {
-        alert("Please remove dates that have already passed.");
-        return;
-    }
+      const customEmojiInput = document.getElementById("custom-emoji-input");
+      if (customEmojiInput) {
+        customEmojiInput.addEventListener("input", () => initEmojiPicker());
+      }
 
-    if (new Set(dates).size !== dates.length) {
-        alert("Please remove duplicate dates.");
-        return;
-    }
+      let hash = window.location.hash;
+      if (!hash || !hash.includes("d=")) {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("d")) hash = "#d=" + params.get("d");
+      }
+      if (!hash || !hash.includes("d=")) return;
 
-    if (themes.length === 0) {
-        alert("Please select at least one date theme.");
-        return;
-    }
+      try {
+        const raw = hash.split("d=")[1].split("&")[0];
+        currentPayload = decodePayload(raw);
 
-    const payload = {
-        t: title,
-        c: creator,
-        i: invitee,
-        e: email,
-        d: [...new Set(dates)],
-        h: themes
-    };
-
-    try {
-
-        const encoded = encodePayload(payload);
-
-        const baseURL =
-            window.location.origin +
-            window.location.pathname;
-
-        if (
-            window.location.protocol === "file:" ||
-            !window.location.origin ||
-            window.location.origin === "null"
-        ) {
-            alert(
-                "Please host this website online before generating shareable links. Opening index.html directly will not create a working public invitation link."
-            );
-            return;
+        if (!currentPayload || !currentPayload.i || !Array.isArray(currentPayload.d) || !Array.isArray(currentPayload.t)) {
+          throw new Error("Invalid payload.");
         }
 
-        const finalURL = baseURL + "#d=" + encoded;
-
-        currentPayload = payload;
-
-        $("generatedLink").value = finalURL;
-
-        $("generatedSection").classList.remove("hidden-page");
-
-        $("linkStatus").textContent =
-            "Your invitation link is ready!";
-
-        $("generatedSection").scrollIntoView({
-            behavior: "smooth"
-        });
-
-    } catch (error) {
-
-        console.error("Link generation error:", error);
-
-        alert("Unable to generate your invitation link.");
-
+        showStage1(currentPayload);
+      } catch (err) {
+        console.error("Invite parse error:", err);
+      }
     }
 
-});
+    window.addEventListener("DOMContentLoaded", checkInvite);
 
-
-/* =========================================
-   COPY INVITATION LINK
-========================================= */
-
-$("copyButton").addEventListener("click", async () => {
-
-    const link = $("generatedLink").value;
-
-    if (!link) return;
-
-    try {
-
-        await navigator.clipboard.writeText(link);
-
-        $("copyButton").textContent = "Copied! ✓";
-
-    } catch (error) {
-
-        $("generatedLink").select();
-
-        const copied = document.execCommand("copy");
-
-        $("copyButton").textContent =
-            copied ? "Copied! ✓" : "Select & Copy";
-
-    }
-
-    setTimeout(() => {
-        $("copyButton").textContent = "Copy";
-    }, 2000);
-
-});
-
-
-/* =========================================
-   VALIDATE INVITATION PAYLOAD
-========================================= */
-
-function validatePayload(payload) {
-
-    if (
-        !payload ||
-        typeof payload.t !== "string" ||
-        typeof payload.c !== "string" ||
-        typeof payload.i !== "string" ||
-        typeof payload.e !== "string" ||
-        !Array.isArray(payload.d) ||
-        !Array.isArray(payload.h)
-    ) {
-        throw new Error("Invalid invitation data.");
-    }
-
-    if (
-        !payload.t.trim() ||
-        !payload.c.trim() ||
-        !payload.i.trim() ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.e)
-    ) {
-        throw new Error("Invalid invitation information.");
-    }
-
-    if (
-        payload.d.length === 0 ||
-        payload.d.length > 10 ||
-        payload.h.length === 0
-    ) {
-        throw new Error("Missing invitation dates or themes.");
-    }
-
-    if (
-        !payload.d.every(date =>
-            typeof date === "string" &&
-            /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-            !Number.isNaN(Date.parse(date + "T00:00:00"))
-        )
-    ) {
-        throw new Error("Invalid invitation date.");
-    }
-
-    if (
-        !payload.h.every(theme =>
-            typeof theme === "string" && theme.trim().length > 0
-        )
-    ) {
-        throw new Error("Invalid invitation themes.");
-    }
-
-    return true;
-
-}
-
-
-/* =========================================
-   LOAD INVITATION
-========================================= */
-
-function loadInvitation() {
-
-    const hash = window.location.hash;
-
-    if (!hash.startsWith("#d=")) {
-        showPage("creatorPage");
+    function addDateItem(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById("date-input");
+      const val = input.value;
+      if (!val) {
+        alert("Please pick a valid date first!");
         return;
+      }
+      if (!availableDates.includes(val)) {
+        availableDates.push(val);
+        renderDateTags();
+      }
+      input.value = "";
     }
 
-    try {
-
-        const encoded = hash.substring(3);
-
-        if (!encoded) {
-            throw new Error("Missing invitation data.");
-        }
-
-        const rawPayload = decodePayload(encoded);
-
-        // Support original and latest payload formats
-        const payload = {
-            t: rawPayload.title ?? rawPayload.t,
-            c: rawPayload.c,
-            i: rawPayload.i,
-            e: rawPayload.e,
-            d: rawPayload.d,
-
-            h: rawPayload.h ??
-               (rawPayload.title ? rawPayload.t : null)
-        };
-
-        // Validate invitation information
-        if (
-            typeof payload.t !== "string" ||
-            typeof payload.c !== "string" ||
-            typeof payload.i !== "string" ||
-            typeof payload.e !== "string" ||
-            !Array.isArray(payload.d) ||
-            !Array.isArray(payload.h)
-        ) {
-            throw new Error("Invitation format is invalid.");
-        }
-
-        if (
-            !payload.t.trim() ||
-            !payload.c.trim() ||
-            !payload.i.trim() ||
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.e) ||
-            payload.d.length === 0 ||
-            payload.h.length === 0
-        ) {
-            throw new Error("Invitation information is incomplete.");
-        }
-
-        validatePayload(payload);
-
-        currentPayload = payload;
-
-        $("displayTitle").textContent = payload.t;
-        $("displayCreator").textContent = payload.c;
-        $("displayInvitee").textContent = payload.i;
-
-        console.log("Invitation successfully loaded:", payload);
-
-        showPage("invitationPage");
-
-    } catch (error) {
-
-        console.error("Invitation loading error:", error);
-
-        alert(
-            "Unable to read this invitation. Please generate a new invitation link."
-        );
-
-        currentPayload = null;
-
-        window.history.replaceState(
-            null,
-            "",
-            window.location.pathname
-        );
-
-        showPage("creatorPage");
-
+    function removeDateItem(idx) {
+      availableDates.splice(idx, 1);
+      renderDateTags();
     }
 
-}
+    function renderDateTags() {
+      document.getElementById("date-tags").innerHTML = availableDates.map((d, i) => `
+        <span class="inline-flex items-center gap-1.5 bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+          ${d} <button type="button" onclick="removeDateItem(${i})" class="hover:text-pink-900 font-extrabold ml-1">&times;</button>
+        </span>
+      `).join('');
+    }
 
+    function addThemeItem(e) {
+      if (e) e.preventDefault();
+      const topicInput = document.getElementById("theme-topic-input");
+      const emojiInput = document.getElementById("custom-emoji-input");
+      const title = topicInput.value.trim();
+      const chosenEmoji = emojiInput.value.trim() || "✨";
 
-/* =========================================
-   NO BUTTON DODGING EFFECT
-========================================= */
-
-const noButton = $("noButton");
-
-function moveNoButton() {
-
-    const maxX = Math.min(180, window.innerWidth * 0.25);
-
-    const x = (Math.random() * 2 - 1) * maxX;
-
-    const y = (Math.random() * 2 - 1) * 100;
-
-    noButton.style.transform = `translate(${x}px, ${y}px)`;
-
-}
-
-noButton.addEventListener("mouseenter", moveNoButton);
-
-noButton.addEventListener("touchstart", event => {
-
-    event.preventDefault();
-
-    moveNoButton();
-
-}, { passive: false });
-
-noButton.addEventListener("click", moveNoButton);
-
-
-/* =========================================
-   YES BUTTON
-========================================= */
-
-$("yesButton").addEventListener("click", () => {
-
-    if (!currentPayload) return;
-
-    createConfetti();
-
-    buildSelectionOptions();
-
-    showPage("selectionPage");
-
-});
-
-
-/* =========================================
-   BUILD DATE AND THEME OPTIONS
-========================================= */
-
-function buildSelectionOptions() {
-
-    const dateContainer = $("dateOptions");
-
-    const themeContainer = $("themeOptions");
-
-    dateContainer.innerHTML = "";
-    themeContainer.innerHTML = "";
-
-    selectedDate = "";
-    selectedTheme = "";
-
-    currentPayload.d.forEach(date => {
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-
-        button.className =
-            "date-option rounded-xl p-4 text-center font-bold text-gray-700";
-
-        button.textContent = formatDate(date);
-
-        button.addEventListener("click", () => {
-
-            document.querySelectorAll(".date-option").forEach(option => {
-                option.classList.remove("selected");
-            });
-
-            button.classList.add("selected");
-
-            selectedDate = date;
-
-        });
-
-        dateContainer.appendChild(button);
-
-    });
-
-
-    currentPayload.h.forEach(theme => {
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-
-        button.className =
-            "theme-option rounded-xl p-4 text-center font-bold text-gray-700";
-
-        button.textContent = theme;
-
-        button.addEventListener("click", () => {
-
-            document.querySelectorAll(".theme-option").forEach(option => {
-                option.classList.remove("selected");
-            });
-
-            button.classList.add("selected");
-
-            selectedTheme = theme;
-
-        });
-
-        themeContainer.appendChild(button);
-
-    });
-
-}
-
-
-/* =========================================
-   CONFIRM RSVP
-========================================= */
-
-$("confirmButton").addEventListener("click", () => {
-
-    if (!selectedDate) {
-        alert("Please select your preferred date. 💗");
+      if (!title) {
+        alert("Please enter a theme or activity name!");
         return;
+      }
+
+      availableThemes.push({ title: title, emoji: chosenEmoji });
+      renderThemeList();
+      topicInput.value = "";
     }
 
-    if (!selectedTheme) {
-        alert("Please choose a date theme. 💗");
-        return;
+    function removeThemeItem(idx) {
+      availableThemes.splice(idx, 1);
+      renderThemeList();
     }
 
-    $("confirmedDate").textContent = formatDate(selectedDate);
-
-    $("confirmedTheme").textContent = selectedTheme;
-
-    emailData = {
-        _subject: "💗 New Date RSVP Confirmation!",
-        _template: "table",
-        Invitation: currentPayload.t,
-        Creator: currentPayload.c,
-        Invitee: currentPayload.i,
-        "Selected Date": formatDate(selectedDate),
-        "Date Theme": selectedTheme,
-        Status: "RSVP Confirmed"
-    };
-
-    $("emailStatus").textContent =
-        "Sending your RSVP notification...";
-
-    $("retryEmailButton").classList.add("hidden-page");
-
-    showPage("confirmationPage");
-
-    createConfetti();
-
-    sendRSVPEmail();
-
-});
-
-
-/* =========================================
-   FORMSUBMIT EMAIL NOTIFICATION
-========================================= */
-
-async function sendRSVPEmail() {
-
-    if (emailSending) return;
-
-    if (!currentPayload || !emailData) {
-        $("emailStatus").textContent =
-            "Unable to prepare your RSVP notification.";
-        return;
+    function renderThemeList() {
+      document.getElementById("theme-list").innerHTML = availableThemes.map((t, i) => `
+        <div class="relative bg-white border border-pink-100 rounded-2xl p-2.5 flex items-center justify-between shadow-sm">
+          <div class="flex items-center gap-2 overflow-hidden">
+            <span class="text-xl">${t.emoji || '✨'}</span>
+            <span class="text-xs font-bold text-slate-700 truncate">${t.title}</span>
+          </div>
+          <button type="button" onclick="removeThemeItem(${i})" class="text-slate-400 hover:text-pink-600 font-extrabold text-sm ml-1">&times;</button>
+        </div>
+      `).join('');
     }
 
-    emailSending = true;
+    async function generateInviteLink(e) {
+      e.preventDefault();
 
-    const status = $("emailStatus");
+      if (availableDates.length === 0) return alert("Please pick at least one available date!");
+      if (availableThemes.length === 0) return alert("Please add at least one theme!");
 
-    const retryButton = $("retryEmailButton");
+      const btn = document.getElementById("generate-btn");
+      const originalText = btn.innerText;
+      btn.innerText = "Creating Short Link... ✨";
+      btn.disabled = true;
 
-    retryButton.classList.add("hidden-page");
+      const payload = {
+        title: document.getElementById("invitation-title").value.trim(),
+        c: document.getElementById("c-name").value.trim(),
+        e: document.getElementById("c-email").value.trim(),
+        i: document.getElementById("i-name").value.trim(),
+        d: availableDates,
+        t: availableThemes
+      };
 
-    status.textContent =
-        "Sending RSVP notification... 💌";
+      const encoded = encodePayload(payload);
+      const fullUrl = `${window.location.origin}${window.location.pathname}#d=${encoded}`;
 
-    status.className = "mt-6 text-sm text-gray-500";
+      let finalShortUrl = fullUrl;
 
-    const controller = new AbortController();
-
-    let timeoutTriggered = false;
-
-    const timeout = setTimeout(() => {
-
-        timeoutTriggered = true;
-
-        controller.abort();
-
-    }, 12000);
-
-    try {
-
-        const response = await fetch(
-            `https://formsubmit.co/ajax/${encodeURIComponent(currentPayload.e)}`,
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-
-                body: JSON.stringify(emailData),
-
-                signal: controller.signal
-            }
-        );
-
-        const responseText = await response.text();
-
-        let result;
-
-        try {
-
-            result = JSON.parse(responseText);
-
-        } catch {
-
-            throw new Error(
-                "FormSubmit returned an unexpected response."
-            );
-
+      try {
+        const res = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(fullUrl)}`);
+        if (res.ok) {
+          const short = await res.text();
+          if (short && short.startsWith("http")) {
+            finalShortUrl = short;
+          }
         }
+      } catch (err) {
+        console.warn("Using direct link fallback:", err);
+      }
 
-        console.log("FormSubmit HTTP status:", response.status);
+      document.getElementById("generated-url").value = finalShortUrl;
+      document.getElementById("link-result").classList.remove("hidden");
+      document.getElementById("link-result").scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-        console.log("FormSubmit response:", result);
+      btn.innerText = originalText;
+      btn.disabled = false;
+    }
 
-        const accepted =
-            result.success === true ||
-            result.success === "true";
+    async function copyInviteLink() {
+      const input = document.getElementById("generated-url");
+      const btn = document.getElementById("copy-btn");
 
-        if (!response.ok || !accepted) {
-
-            throw new Error(
-                result.message ||
-                `Email submission failed (HTTP ${response.status}).`
-            );
-
-        }
-
-        status.textContent =
-            "Your RSVP notification was accepted by FormSubmit. 💗";
-
-        status.className =
-            "mt-6 text-sm font-bold text-green-600";
-
-        retryButton.classList.add("hidden-page");
-
-    } catch (error) {
-
-        console.error("RSVP email error:", error);
-
-        if (timeoutTriggered || error.name === "AbortError") {
-
-            status.textContent =
-                "The email request timed out. The delivery status is unknown. You can retry the notification.";
-
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(input.value);
         } else {
-
-            status.textContent =
-                "Your RSVP is confirmed, but the email notification could not be confirmed. " +
-                (error.message || "Please try again.");
-
+          input.select();
+          document.execCommand("copy");
         }
-
-        status.className =
-            "mt-6 text-sm font-bold text-red-500";
-
-        retryButton.classList.remove("hidden-page");
-
-    } finally {
-
-        clearTimeout(timeout);
-
-        emailSending = false;
-
+        btn.innerText = "Copied ✓";
+        setTimeout(() => (btn.innerText = "Copy"), 1800);
+      } catch (err) {
+        alert("Copy failed. Please copy the link manually.");
+      }
     }
 
-}
+    function showStage1(data) {
+      document.getElementById("creator-view").classList.add("hidden");
+      document.getElementById("stage-1-view").classList.remove("hidden");
+      
+      const badge = document.getElementById("stage-1-badge");
+      const container = document.getElementById("stage-1-title-container");
+      if (data.title) {
+        badge.innerText = data.title;
+        container.classList.remove("hidden");
+      } else {
+        container.classList.add("hidden");
+      }
 
+      document.getElementById("recipient-greeting").innerText = `Hey ${data.i}! 👋`;
+      document.getElementById("recipient-question").innerText = `${data.c} has invited you on a date!`;
+    }
 
-/* =========================================
-   RETRY EMAIL
-========================================= */
+    function dodgeNoButton() {
+      const noBtn = document.getElementById("no-btn");
+      const yesBtn = document.getElementById("yes-btn");
+      const tease = document.getElementById("tease-text");
 
-$("retryEmailButton").addEventListener("click", () => {
+      const randomX = Math.floor(Math.random() * 180) - 90;
+      const randomY = Math.floor(Math.random() * 100) - 50;
 
-    sendRSVPEmail();
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+      dodgeCount++;
+      yesBtn.style.transform = `scale(${1 + Math.min(dodgeCount * 0.12, 1.8)})`;
+      tease.innerText = teaseMessages[dodgeCount % teaseMessages.length];
+    }
 
-});
+    function goToStage2() {
+      confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
+      setTimeout(() => {
+        document.getElementById("stage-1-view").classList.add("hidden");
+        document.getElementById("stage-2-view").classList.remove("hidden");
 
+        if (currentPayload.title) {
+          document.getElementById("stage-2-title").innerText = currentPayload.title;
+        }
 
-/* =========================================
-   CONFETTI
-========================================= */
+        if (currentPayload.d && currentPayload.d.length > 0) {
+          calCurrentDate = new Date(currentPayload.d[0] + "T00:00:00");
+        }
+        renderCalendar();
+      }, 400);
+    }
 
-function createConfetti() {
+    function changeMonth(offset) {
+      calCurrentDate.setMonth(calCurrentDate.getMonth() + offset);
+      renderCalendar();
+    }
 
-    if (typeof confetti !== "function") return;
+    function renderCalendar() {
+      const year = calCurrentDate.getFullYear();
+      const month = calCurrentDate.getMonth();
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      document.getElementById("calendar-month-year").innerText = `${monthNames[month]} ${year}`;
 
-    confetti({
-        particleCount: 120,
-        spread: 80,
-        origin: {
-            y: 0.6
-        },
-        colors: [
-            "#fb7185",
-            "#ec4899",
-            "#f9a8d4",
-            "#fda4af",
-            "#fbcfe8"
-        ]
-    });
+      const firstDayIndex = new Date(year, month, 1).getDay();
+      const totalDays = new Date(year, month + 1, 0).getDate();
+      const grid = document.getElementById("calendar-grid");
+      grid.innerHTML = "";
 
-}
+      for (let i = 0; i < firstDayIndex; i++) grid.innerHTML += `<div class="h-9"></div>`;
 
+      for (let d = 1; d <= totalDays; d++) {
+        const monthStr = String(month + 1).padStart(2, '0');
+        const dayStr = String(d).padStart(2, '0');
+        const isoDate = `${year}-${monthStr}-${dayStr}`;
 
-/* =========================================
-   FLOATING HEARTS
-========================================= */
+        const isAvailable = currentPayload.d.includes(isoDate);
+        const isSelected = selectedDate === isoDate;
 
-function createFloatingHeart() {
+        if (isAvailable) {
+          grid.innerHTML += `
+            <button type="button" onclick="selectCalendarDate('${isoDate}')" 
+              class="h-9 text-xs font-bold rounded-2xl flex items-center justify-center transition-all 
+              ${isSelected ? 'bg-pink-500 text-white shadow-md shadow-pink-200' : 'bg-pink-100 text-pink-700 hover:bg-pink-200 ring-2 ring-pink-300'}">
+              ${d}
+            </button>
+          `;
+        } else {
+          grid.innerHTML += `<div class="h-9 text-xs text-slate-300 font-medium flex items-center justify-center">${d}</div>`;
+        }
+      }
+    }
 
-    const heart = document.createElement("div");
+    function selectCalendarDate(date) {
+      selectedDate = date;
+      renderCalendar();
+      document.getElementById("display-selected-date").innerText = date;
+      document.getElementById("themes-unlock-section").classList.remove("hidden");
+      renderRecipientThemes();
+    }
 
-    heart.className = "heart";
+    function renderRecipientThemes() {
+      const container = document.getElementById("recipient-themes-grid");
+      container.innerHTML = currentPayload.t.map((theme, idx) => `
+        <div onclick="selectTheme(${idx})" 
+          class="cursor-pointer border-2 rounded-2xl p-3 text-center flex flex-col items-center justify-center min-h-[5rem] bg-white transition-all
+          ${selectedThemeIndex === idx ? 'border-pink-500 ring-2 ring-pink-200 bg-pink-50/50 shadow-md' : 'border-slate-100 hover:border-pink-200'}">
+          <span class="text-3xl mb-1">${theme.emoji || '✨'}</span>
+          <span class="text-xs font-bold text-slate-700">${theme.title}</span>
+        </div>
+      `).join('');
+    }
 
-    const hearts = [
-        "💗",
-        "💕",
-        "💖",
-        "💘",
-        "💝"
-    ];
+    function selectTheme(idx) {
+      selectedThemeIndex = idx;
+      renderRecipientThemes();
+      document.getElementById("lock-btn").removeAttribute("disabled");
+    }
 
-    heart.textContent =
-        hearts[Math.floor(Math.random() * hearts.length)];
+    async function finalizeRSVP() {
+      if (!selectedDate || selectedThemeIndex === null) return;
+      const chosenTheme = currentPayload.t[selectedThemeIndex];
 
-    heart.style.left = Math.random() * 100 + "vw";
+      const lockBtn = document.getElementById("lock-btn");
+      const indicator = document.getElementById("sending-indicator");
+      const statusEl = document.getElementById("email-sent-status");
+      lockBtn.disabled = true;
+      indicator.classList.remove("hidden");
 
-    heart.style.bottom = "-30px";
+      let emailStatusText = "💐 Counting down the moments until our date.";
+      let emailStatusClass = "text-emerald-600 font-bold pt-1";
 
-    heart.style.fontSize =
-        (15 + Math.random() * 20) + "px";
+      if (currentPayload.e) {
+        try {
+          const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(currentPayload.e.trim())}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: `💖 Date Accepted! [${currentPayload.title || 'Special Invitation'}] - ${currentPayload.i} confirmed for ${selectedDate}`,
+              _captcha: "false",
+              _template: "table",
+              "Invitation Title": currentPayload.title || "Untitled Date",
+              "From (Creator)": currentPayload.c || "Host",
+              "Invitee Name": currentPayload.i,
+              "Final Locked Date": selectedDate,
+              "Chosen Date Theme": `${chosenTheme.emoji || '✨'} ${chosenTheme.title}`,
+              Status: "Accepted"
+            })
+          });
 
-    $("heart-container").appendChild(heart);
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || result.success === "false" || result.success === false) {
+            throw new Error(result.message || `HTTP ${response.status}`);
+          }
 
-    setTimeout(() => {
-        heart.remove();
-    }, 4000);
+          if (result.message && result.message.toLowerCase().includes("activate")) {
+            emailStatusText = `⚠️ Check ${currentPayload.e} (and Spam) to click FormSubmit's activation link!`;
+            emailStatusClass = "text-amber-600 font-bold pt-1";
+          } else {
+            emailStatusText = `💌 Confirmation sent to ${currentPayload.c}!`;
+          }
+        } catch (err) {
+          console.error("Email dispatch failed:", err);
+          emailStatusText = `⚠️ Could not auto-email (${err.message}). Please screenshot this confirmation!`;
+          emailStatusClass = "text-rose-600 font-bold pt-1";
+        }
+      }
 
-}
+      confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 } });
+      document.getElementById("stage-2-view").classList.add("hidden");
+      document.getElementById("confirmed-view").classList.remove("hidden");
 
-setInterval(createFloatingHeart, 1200);
+      document.getElementById("final-title").innerText = currentPayload.title || "Special Date";
+      document.getElementById("final-date").innerText = selectedDate;
+      document.getElementById("final-theme").innerText = `${chosenTheme.emoji || '✨'} ${chosenTheme.title}`;
+      document.getElementById("confirmed-emoji").innerText = chosenTheme.emoji || '🥂';
 
-
-/* =========================================
-   INITIALIZE
-========================================= */
-
-window.addEventListener("DOMContentLoaded", () => {
-
-    document.querySelectorAll(".available-date").forEach(input => {
-        input.min = getTodayString();
-    });
-
-    loadInvitation();
-
-});
-
-</script>
-
+      if (!currentPayload.e) {
+        statusEl.classList.add("hidden");
+      } else {
+        statusEl.innerText = emailStatusText;
+        statusEl.className = emailStatusClass;
+      }
+    }
+  </script>
 </body>
 </html>
