@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+(<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -113,7 +113,7 @@
             <span class="w-8 h-8 rounded-xl bg-pink-100 flex items-center justify-center">📬</span>
             <div>
               <p class="text-xs font-extrabold text-slate-800">Your Email Address</p>
-              <p class="text-[10px] text-slate-400 font-medium">First-time emails need a 1-click FormSubmit activation.</p>
+              <p class="text-[10px] text-slate-400 font-medium">Where their RSVP response will be delivered.</p>
             </div>
           </div>
           <input type="email" id="c-email" required placeholder="your.email@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-2xl bg-pink-50/40 border border-pink-100 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white transition mt-2" />
@@ -300,13 +300,7 @@
     }
 
     function decodePayload(str) {
-      let clean = str.trim();
-      try {
-        clean = decodeURIComponent(clean);
-      } catch (_) {}
-      clean = clean.replace(/-/g, '+').replace(/_/g, '/');
-      while (clean.length % 4 !== 0) clean += '=';
-      return JSON.parse(decodeURIComponent(Array.prototype.map.call(atob(clean), (c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
+      return JSON.parse(decodeURIComponent(Array.prototype.map.call(atob(str), (c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
     }
 
     function checkInvite() {
@@ -325,7 +319,7 @@
       if (!hash || !hash.includes("d=")) return;
 
       try {
-        const raw = hash.split("d=")[1].split("&")[0];
+        const raw = hash.split("d=")[1];
         currentPayload = decodePayload(raw);
 
         if (!currentPayload || !currentPayload.i || !Array.isArray(currentPayload.d) || !Array.isArray(currentPayload.t)) {
@@ -585,16 +579,12 @@
 
       const lockBtn = document.getElementById("lock-btn");
       const indicator = document.getElementById("sending-indicator");
-      const statusEl = document.getElementById("email-sent-status");
       lockBtn.disabled = true;
       indicator.classList.remove("hidden");
 
-      let emailStatusText = "💐 Counting down the moments until our date.";
-      let emailStatusClass = "text-emerald-600 font-bold pt-1";
-
       if (currentPayload.e) {
         try {
-          const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(currentPayload.e.trim())}`, {
+          await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(currentPayload.e)}`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -602,32 +592,15 @@
             },
             body: JSON.stringify({
               _subject: `💖 Date Accepted! [${currentPayload.title || 'Special Invitation'}] - ${currentPayload.i} confirmed for ${selectedDate}`,
-              _captcha: "false",
-              _template: "table",
               "Invitation Title": currentPayload.title || "Untitled Date",
-              "From (Creator)": currentPayload.c || "Host",
               "Invitee Name": currentPayload.i,
               "Final Locked Date": selectedDate,
               "Chosen Date Theme": `${chosenTheme.emoji || '✨'} ${chosenTheme.title}`,
               Status: "Accepted"
             })
           });
-
-          const result = await response.json().catch(() => ({}));
-          if (!response.ok || result.success === "false" || result.success === false) {
-            throw new Error(result.message || `HTTP ${response.status}`);
-          }
-
-          if (result.message && result.message.toLowerCase().includes("activate")) {
-            emailStatusText = `⚠️ Check ${currentPayload.e} (and Spam) to click FormSubmit's activation link!`;
-            emailStatusClass = "text-amber-600 font-bold pt-1";
-          } else {
-            emailStatusText = `💌 Confirmation sent to ${currentPayload.c}!`;
-          }
         } catch (err) {
-          console.error("Email dispatch failed:", err);
-          emailStatusText = `⚠️ Could not auto-email (${err.message}). Please screenshot this confirmation!`;
-          emailStatusClass = "text-rose-600 font-bold pt-1";
+          console.warn("Could not dispatch email:", err);
         }
       }
 
@@ -641,12 +614,9 @@
       document.getElementById("confirmed-emoji").innerText = chosenTheme.emoji || '🥂';
 
       if (!currentPayload.e) {
-        statusEl.classList.add("hidden");
-      } else {
-        statusEl.innerText = emailStatusText;
-        statusEl.className = emailStatusClass;
+        document.getElementById("email-sent-status").classList.add("hidden");
       }
     }
   </script>
 </body>
-</html>
+</html>) check my email api key its expired?
