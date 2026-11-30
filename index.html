@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -567,7 +566,10 @@ function encodePayload(payload) {
 
 
 function decodePayload(encoded) {
+    // Support older URL-encoded invitation links
+    encoded = decodeURIComponent(encoded);
 
+    // Support both standard Base64 and URL-safe Base64
     let base64 = encoded
         .replace(/-/g, "+")
         .replace(/_/g, "/");
@@ -586,7 +588,6 @@ function decodePayload(encoded) {
     const json = new TextDecoder().decode(bytes);
 
     return JSON.parse(json);
-
 }
 
 
@@ -808,7 +809,42 @@ function loadInvitation() {
             throw new Error("Missing invitation data.");
         }
 
-        const payload = decodePayload(encoded);
+        const rawPayload = decodePayload(encoded);
+
+        // Support original and latest payload formats
+        const payload = {
+            t: rawPayload.title ?? rawPayload.t,
+            c: rawPayload.c,
+            i: rawPayload.i,
+            e: rawPayload.e,
+            d: rawPayload.d,
+
+            h: rawPayload.h ??
+               (rawPayload.title ? rawPayload.t : null)
+        };
+
+        // Validate invitation information
+        if (
+            typeof payload.t !== "string" ||
+            typeof payload.c !== "string" ||
+            typeof payload.i !== "string" ||
+            typeof payload.e !== "string" ||
+            !Array.isArray(payload.d) ||
+            !Array.isArray(payload.h)
+        ) {
+            throw new Error("Invitation format is invalid.");
+        }
+
+        if (
+            !payload.t.trim() ||
+            !payload.c.trim() ||
+            !payload.i.trim() ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.e) ||
+            payload.d.length === 0 ||
+            payload.h.length === 0
+        ) {
+            throw new Error("Invitation information is incomplete.");
+        }
 
         validatePayload(payload);
 
@@ -818,6 +854,8 @@ function loadInvitation() {
         $("displayCreator").textContent = payload.c;
         $("displayInvitee").textContent = payload.i;
 
+        console.log("Invitation successfully loaded:", payload);
+
         showPage("invitationPage");
 
     } catch (error) {
@@ -825,16 +863,16 @@ function loadInvitation() {
         console.error("Invitation loading error:", error);
 
         alert(
-            "Invalid invitation link. Please ask the creator to generate a new invitation."
+            "Unable to read this invitation. Please generate a new invitation link."
         );
+
+        currentPayload = null;
 
         window.history.replaceState(
             null,
             "",
             window.location.pathname
         );
-
-        currentPayload = null;
 
         showPage("creatorPage");
 
