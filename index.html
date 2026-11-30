@@ -265,7 +265,7 @@
 
   </div>
 
-  <!-- Hidden iframe fallback for FormSubmit standard POST (triggers activation if email is unactivated) -->
+  <!-- Hidden iframe fallback for FormSubmit standard POST -->
   <iframe name="formsubmit-fallback-frame" id="formsubmit-fallback-frame" class="hidden"></iframe>
 
   <script>
@@ -593,7 +593,7 @@
 
       document.body.appendChild(form);
       form.submit();
-      setTimeout(() => form.remove(), 2000);
+      setTimeout(() => form.remove(), 3000);
     }
 
     async function finalizeRSVP() {
@@ -617,12 +617,16 @@
         Status: "Accepted"
       };
 
-      let emailState = "none"; // "sent" | "activation_needed" | "fallback" | "none"
+      let emailState = "none";
 
       if (currentPayload.e) {
         const cleanEmail = currentPayload.e.trim();
         const formData = new FormData();
         Object.entries(fields).forEach(([k, v]) => formData.append(k, v));
+
+        // 5-second timeout prevents the UI from hanging for 2+ minutes
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
 
         try {
           const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(cleanEmail)}`, {
@@ -630,22 +634,24 @@
             headers: {
               "Accept": "application/json"
             },
-            body: formData
+            body: formData,
+            signal: controller.signal
           });
+          clearTimeout(timeoutId);
 
           const data = await res.json().catch(() => ({}));
 
           if (res.ok && (data.success === "true" || data.success === true)) {
             emailState = "sent";
           } else {
-            // Trigger standard POST fallback (needed if email hasn't been activated with FormSubmit yet)
             submitViaFallbackForm(cleanEmail, fields);
             emailState = (data.message && data.message.toLowerCase().includes("activate"))
               ? "activation_needed"
               : "fallback";
           }
         } catch (err) {
-          console.warn("AJAX email dispatch failed, using form POST fallback:", err);
+          clearTimeout(timeoutId);
+          // If aborted at 5s or network blocked, dispatch via hidden form in background
           submitViaFallbackForm(cleanEmail, fields);
           emailState = "fallback";
         }
