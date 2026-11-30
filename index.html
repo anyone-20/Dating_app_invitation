@@ -265,6 +265,9 @@
 
   </div>
 
+  <!-- Hidden iframe fallback for FormSubmit standard POST (triggers activation if email is unactivated) -->
+  <iframe name="formsubmit-fallback-frame" id="formsubmit-fallback-frame" class="hidden"></iframe>
+
   <script>
     let availableDates = [];
     let availableThemes = [];
@@ -573,37 +576,82 @@
       document.getElementById("lock-btn").removeAttribute("disabled");
     }
 
+    function submitViaFallbackForm(recipientEmail, fields) {
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = `https://formsubmit.co/${encodeURIComponent(recipientEmail)}`;
+      form.target = "formsubmit-fallback-frame";
+      form.style.display = "none";
+
+      Object.entries(fields).forEach(([key, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = value;
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+      setTimeout(() => form.remove(), 2000);
+    }
+
     async function finalizeRSVP() {
       if (!selectedDate || selectedThemeIndex === null) return;
       const chosenTheme = currentPayload.t[selectedThemeIndex];
 
       const lockBtn = document.getElementById("lock-btn");
       const indicator = document.getElementById("sending-indicator");
+      const statusEl = document.getElementById("email-sent-status");
       lockBtn.disabled = true;
       indicator.classList.remove("hidden");
 
+      const fields = {
+        _subject: `💖 Date Accepted! [${currentPayload.title || 'Special Invitation'}] - ${currentPayload.i} confirmed for ${selectedDate}`,
+        _captcha: "false",
+        _template: "table",
+        "Invitation Title": currentPayload.title || "Untitled Date",
+        "Invitee Name": currentPayload.i,
+        "Final Locked Date": selectedDate,
+        "Chosen Date Theme": `${chosenTheme.emoji || '✨'} ${chosenTheme.title}`,
+        Status: "Accepted"
+      };
+
+      let emailState = "none"; // "sent" | "activation_needed" | "fallback" | "none"
+
       if (currentPayload.e) {
+        const cleanEmail = currentPayload.e.trim();
+        const formData = new FormData();
+        Object.entries(fields).forEach(([k, v]) => formData.append(k, v));
+
         try {
-          await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(currentPayload.e)}`, {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(cleanEmail)}`, {
             method: "POST",
             headers: {
-              "Content-Type": "application/json",
               "Accept": "application/json"
             },
-            body: JSON.stringify({
-              _subject: `💖 Date Accepted! [${currentPayload.title || 'Special Invitation'}] - ${currentPayload.i} confirmed for ${selectedDate}`,
-              "Invitation Title": currentPayload.title || "Untitled Date",
-              "Invitee Name": currentPayload.i,
-              "Final Locked Date": selectedDate,
-              "Chosen Date Theme": `${chosenTheme.emoji || '✨'} ${chosenTheme.title}`,
-              Status: "Accepted"
-            })
+            body: formData
           });
+
+          const data = await res.json().catch(() => ({}));
+
+          if (res.ok && (data.success === "true" || data.success === true)) {
+            emailState = "sent";
+          } else {
+            // Trigger standard POST fallback (needed if email hasn't been activated with FormSubmit yet)
+            submitViaFallbackForm(cleanEmail, fields);
+            emailState = (data.message && data.message.toLowerCase().includes("activate"))
+              ? "activation_needed"
+              : "fallback";
+          }
         } catch (err) {
-          console.warn("Could not dispatch email:", err);
+          console.warn("AJAX email dispatch failed, using form POST fallback:", err);
+          submitViaFallbackForm(cleanEmail, fields);
+          emailState = "fallback";
         }
       }
 
+      indicator.classList.add("hidden");
       confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 } });
       document.getElementById("stage-2-view").classList.add("hidden");
       document.getElementById("confirmed-view").classList.remove("hidden");
@@ -613,8 +661,14 @@
       document.getElementById("final-theme").innerText = `${chosenTheme.emoji || '✨'} ${chosenTheme.title}`;
       document.getElementById("confirmed-emoji").innerText = chosenTheme.emoji || '🥂';
 
-      if (!currentPayload.e) {
-        document.getElementById("email-sent-status").classList.add("hidden");
+      if (emailState === "none") {
+        statusEl.classList.add("hidden");
+      } else if (emailState === "sent") {
+        statusEl.innerText = `💌 Confirmation sent to ${currentPayload.c}! Counting down the moments until our date.`;
+      } else if (emailState === "activation_needed") {
+        statusEl.innerText = `📩 RSVP submitted! (${currentPayload.c} needs to click the one-time FormSubmit activation link in their inbox/spam folder.)`;
+      } else {
+        statusEl.innerText = `💐 RSVP submitted! Counting down the moments until our date.`;
       }
     }
   </script>
